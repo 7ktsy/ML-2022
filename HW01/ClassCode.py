@@ -19,7 +19,6 @@ os.environ['KMP_DUPLICATE_LIB_OK'] = 'True'  # 解决OpenMP冲突
 
 #设置随机种子，保证实验结果的可重复性
 def same_seed(seed):
-    '''Fixes random number generator seeds for reproducibility.'''
     # 确保CUDA卷积操作的确定性（每次运行结果相同）
     torch.backends.cudnn.deterministic = True
     # 关闭CUDA的自动优化（可能影响性能，但保证结果一致）
